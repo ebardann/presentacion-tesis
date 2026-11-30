@@ -63,6 +63,7 @@ class: theme-solar tone-teal toc-slide
 
 ---
 class: theme-solar tone-sun af-slide
+clicks: 1
 ---
 
 # El problema del plegamiento
@@ -79,7 +80,7 @@ Paradoja de Levinthal: una cadena no puede probar todas las conformaciones posib
 búsqueda aleatoria — pero eso no dice cómo predecir el resultado.
 Brecha: cientos de millones de secuencias conocidas vs. ~200 mil estructuras experimentales en el PDB.
 La animación: la cadena recta se pliega en una hélice α y una horquilla β (ilustrativa, no es una proteína real).
-Clic sobre la figura para repetirla.
+Al entrar se ve la cadena recta; el clic (avanzar) dispara el plegado. Clic sobre la figura para repetirlo.
 -->
 
 ---

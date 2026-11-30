@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import { ref, computed, onBeforeUnmount } from 'vue'
-import { onSlideEnter } from '@slidev/client'
+import { ref, computed, watch, onBeforeUnmount } from 'vue'
+import { onSlideEnter, useSlideContext } from '@slidev/client'
 // Secuencia → estructura como un solo listón.
 // La cadena empieza recta a la izquierda (cada aminoácido con su letra) y, mientras se desplaza a la
 // derecha, se pliega: primero la hélice α, después la horquilla β. Todo es una curva 3D proyectada:
 // los tramos de atrás se dibujan primero y más oscuros, así el listón se ve con profundidad.
 // La secuencia y la geometría son ilustrativas (no es una proteína real).
-// Se reproduce al entrar a la slide y al hacer clic sobre la figura.
+// Al entrar a la slide aparece la cadena recta; el clic de la presentación dispara el plegado.
 
 type V = [number, number, number]
 
@@ -49,19 +49,33 @@ const foldStart = res.map((r, i) => r.ss === 'H' ? 1.0 + (i - 3) * 0.045 : r.ss 
 const FOLD = 1.3
 const END = Math.max(...foldStart) + FOLD   // ≈ 4.0 s
 const SPEED = 0.5 // 1 = velocidad original (~4 s); 0.5 = la mitad de rápido (~8 s)
-const t = ref(99) // segundos desde el inicio; 99 = estado final
-let raf = 0, t0 = 0
-function tick(now: number) {
-  t.value = ((now - t0) / 1000) * SPEED
-  if (t.value < END + 1.5) raf = requestAnimationFrame(tick)
-}
-function replay() {
+const HOLD = 0.7 // fin de la entrada: cadena recta completa, todavía sin plegar
+const t = ref(HOLD) // segundos de animación; 99 = estado final
+const reduced = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+let raf = 0
+// anima t desde `from` hasta `to` (a velocidad SPEED)
+function play(from: number, to: number) {
   cancelAnimationFrame(raf)
-  if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) { t.value = 99; return }
-  t0 = performance.now(); t.value = 0
+  if (reduced()) { t.value = to; return }
+  const t0 = performance.now()
+  const tick = (now: number) => {
+    t.value = Math.min(to, from + ((now - t0) / 1000) * SPEED)
+    if (t.value < to) raf = requestAnimationFrame(tick)
+  }
+  t.value = from
   raf = requestAnimationFrame(tick)
 }
-onSlideEnter(replay)
+// Al entrar: aparece la cadena recta y queda en espera. El clic de la presentación dispara el plegado.
+// La slide declara `clicks: 1` en su frontmatter.
+const { $clicks } = useSlideContext()
+const folding = () => play(HOLD, END + 1.5)
+onSlideEnter(() => { if ($clicks.value >= 1) { cancelAnimationFrame(raf); t.value = 99 } else play(0, HOLD) })
+watch($clicks, (c, prev) => {
+  if (c >= 1 && prev < 1) folding()
+  else if (c < 1) { cancelAnimationFrame(raf); t.value = HOLD }
+})
+// clic sobre la figura (ya plegada): repetir el plegado
+function replay() { if ($clicks.value >= 1) folding() }
 onBeforeUnmount(() => cancelAnimationFrame(raf))
 
 // ---------- proyección ----------
@@ -129,7 +143,7 @@ const arrows = computed(() => [27, 38].map(e => {
   return { d: `M${b.sx + nx * 9},${b.sy + ny * 9} L${tipx},${tipy} L${b.sx - nx * 9},${b.sy - ny * 9} Z`, o: b.k }
 }))
 
-const intro = (i: number) => clamp((t.value - 0.05 - i * 0.012) / 0.25)
+const intro = (i: number) => clamp((t.value - 0.05 - i * 0.008) / 0.25)
 const reveal = computed(() => clamp((t.value - 0.05) / 0.6))
 const labels = computed(() => clamp((t.value - END) / 0.5))
 const helixLab = computed(() => { const p = pts.value[16]; return { x: p.sx + 26, y: p.sy - 26 } })
