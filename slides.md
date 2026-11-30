@@ -34,7 +34,7 @@ Basado en el field assessment del 14 oct 2026 (assessment.pdf).
 class: theme-solar tone-leaf sum-slide
 ---
 
-# Interpretación de AlphaFold 3 con activation patching
+# Mecanismos causales de AlphaFold 3 vía activation patching
 
 <div class="sum-sub">Resumen</div>
 
