@@ -1,12 +1,14 @@
 <script setup lang="ts">
-// Tabla de contenidos: cinco secciones como un recorrido, cada una con su tono y su pregunta.
+// Tabla de contenidos: siete secciones como un recorrido, cada una con su tono y su pregunta.
 // `from` = primera slide de la sección (routerMode: hash → #/n).
 const sections = [
-  { n: '01', t: 'Tesis', q: '¿qué propongo?', tone: 'leaf', from: 3, to: 8, icon: 'fold' },
-  { n: '02', t: 'Motivación', q: '¿por qué importa?', tone: 'coral', from: 9, to: 11, icon: 'papers' },
-  { n: '03', t: 'Justificación', q: '¿por qué estudiar AlphaFold es viable?', tone: 'sun', from: 12, to: 13, icon: 'layers' },
-  { n: '04', t: 'Diseño', q: '¿cómo lo voy a probar?', tone: 'teal', from: 14, to: 16, icon: 'patch' },
-  { n: '05', t: 'Estado actual', q: '¿dónde estoy?', tone: 'sun', from: 17, to: 17, icon: 'progress' },
+  { n: '01', t: 'Contexto', q: '¿de dónde partimos?', tone: 'leaf', from: 4, to: 9, icon: 'fold' },
+  { n: '02', t: 'Motivación', q: '¿por qué importa?', tone: 'coral', from: 10, to: 12, icon: 'net' },
+  { n: '03', t: 'Problema', q: '¿qué falta?', tone: 'sun', from: 13, to: 13, icon: 'papers' },
+  { n: '04', t: 'Solución', q: '¿qué propongo?', tone: 'teal', from: 14, to: 15, icon: 'patch' },
+  { n: '05', t: 'Resultado esperado', q: '¿qué espero encontrar?', tone: 'leaf', from: 16, to: 17, icon: 'layers' },
+  { n: '06', t: 'Discusión y limitaciones', q: '¿qué puede fallar?', tone: 'coral', from: 18, to: 18, icon: 'warn' },
+  { n: '07', t: 'Conclusión', q: '¿qué aporta?', tone: 'sun', from: 19, to: 19, icon: 'progress' },
 ]
 const grid = Array.from({ length: 16 }, (_, k) => ({ r: Math.floor(k / 4), c: k % 4 }))
 </script>
@@ -46,6 +48,10 @@ const grid = Array.from({ length: 16 }, (_, k) => ({ r: Math.floor(k / 4), c: k 
               <line x1="11" y1="17" x2="23" y2="17" /><line x1="11" y1="22" x2="23" y2="22" /><line x1="11" y1="27" x2="18" y2="27" />
               <text x="30" y="38" class="q">?</text>
             </template>
+            <template v-else-if="s.icon === 'warn'">
+              <path d="M20,5 L36,33 L4,33 Z" />
+              <line x1="20" y1="14" x2="20" y2="24" class="hot" /><circle cx="20" cy="28.5" r="1.6" class="hot-fill" />
+            </template>
             <template v-else-if="s.icon === 'patch'">
               <rect v-for="g in grid" :key="g.r + '-' + g.c" :x="5 + g.c * 8" :y="5 + g.r * 8" width="6" height="6" rx="1"
                 :class="g.r === 1 && g.c === 2 ? 'cell hot-fill' : 'cell'" />
@@ -65,7 +71,7 @@ const grid = Array.from({ length: 16 }, (_, k) => ({ r: Math.floor(k / 4), c: k 
 </template>
 
 <style scoped>
-.toc-map { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; }
+.toc-map { position: relative; display: grid; grid-template-columns: repeat(7, 1fr); gap: .65rem; }
 .track { position: absolute; left: .5rem; right: .5rem; top: .62rem; border-top: 1px dashed rgba(241, 236, 216, .25); }
 
 .sec { --c: var(--sun); --cs: rgba(255, 194, 75, .2); display: flex; flex-direction: column; gap: .7rem;

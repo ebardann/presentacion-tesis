@@ -52,9 +52,6 @@ const edges = layers.slice(0, -1).flatMap((col, l) => col.flatMap((a, i) => laye
       </template>
       <circle r="4" class="pulse"><animateMotion dur="2.4s" repeatCount="indefinite"
         :path="'M' + path.map(([l, r]) => `${layers[l][r].x},${layers[l][r].y}`).join(' L')" /></circle>
-      <text x="380" y="262" class="io">MSA · secuencia</text>
-      <text x="580" y="262" class="io" text-anchor="end">→ estructura 3D</text>
-      <text x="480" y="300" class="cap" text-anchor="middle">cada predicción con su porqué</text>
     </svg>
 
     <div class="side">
@@ -105,8 +102,6 @@ const edges = layers.slice(0, -1).flatMap((col, l) => col.flatMap((a, i) => laye
 .node { fill: var(--bg); stroke: var(--ink); stroke-width: 1.1; opacity: .5; }
 .node.on { fill: var(--sun); stroke: var(--sun); opacity: 1; }
 .pulse { fill: #fff; filter: drop-shadow(0 0 5px var(--sun)); }
-.io { fill: var(--ink); font-family: var(--font-mono); font-size: 10px; opacity: .55; }
-.cap { fill: var(--leaf); font-family: var(--font-mono); font-size: 12px; }
 
 @keyframes flow { to { stroke-dashoffset: -16; } }
 @media (prefers-reduced-motion: reduce) { .spoke { animation: none; } }

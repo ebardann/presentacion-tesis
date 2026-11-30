@@ -76,8 +76,6 @@ function blockClass(kind: string, i: number) {
     <!-- flecha de patch: h del clean → bloque ℓ del patched -->
     <g>
       <path d="M508,77 V108 H468 V224 H508 V259" class="patch-wire" marker-end="url(#pr-arr-g)" />
-      <text x="522" y="104" class="patch-lbl">copiar h_source → h'</text>
-      <text x="522" y="120" class="patch-lbl dim">m: pares (i, j) · canales · capa · recycle</text>
     </g>
   </svg>
 </template>
@@ -101,6 +99,4 @@ function blockClass(kind: string, i: number) {
 .h { font-family: var(--font-mono); font-size: 12px; }
 .col { fill: currentColor; font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .08em; opacity: .5; }
 .patch-wire { fill: none; stroke: var(--teal); stroke-width: 1.8; stroke-dasharray: 5 4; }
-.patch-lbl { fill: var(--teal); font-family: var(--font-mono); font-size: 12.5px; }
-.patch-lbl.dim { opacity: .65; font-size: 11px; }
 </style>

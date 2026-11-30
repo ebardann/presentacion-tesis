@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // Trabajo previo como matriz de cobertura: qué piezas cubre cada trabajo.
 // 2 = sí · 1 = parcial · 0 = no
-const cols = ['features', 'intervención', 'localizada', 'coords 3D']
+const cols = ['características', 'intervención', 'localizada', 'coords 3D']
 const rows = [
   { w: 'InterPLM', m: 'ESM-2', v: [2, 0, 0, 0] },
   { w: 'PairSAE', m: 'Boltz-2', v: [2, 0, 0, 0] },
@@ -22,8 +22,8 @@ const rows = [
         <div v-for="(v, j) in r.v" :key="j" class="cell"><i :class="'d' + v" /></div>
       </template>
 
-      <div class="rw me"><b>Esta tesis</b><span>AF3</span></div>
-      <div v-for="(c, j) in cols" :key="'me' + j" class="cell me"><i class="d2 glow" :style="{ animationDelay: `${j * 0.25}s` }" /></div>
+      <div class="rw mine"><b>Esta tesis</b><span>AF3</span></div>
+      <div v-for="(c, j) in cols" :key="'me' + j" class="cell mine"><i class="d2 glow" :style="{ animationDelay: `${j * 0.25}s` }" /></div>
     </div>
 
     <div class="legend">
@@ -49,10 +49,10 @@ i { display: inline-block; width: 1.05rem; height: 1.05rem; border-radius: 999px
 .d1 { background: linear-gradient(90deg, var(--ink) 50%, transparent 50%); border: 1.5px solid var(--ink); opacity: .7; }
 .d0 { border: 1.5px solid var(--ink); opacity: .25; }
 
-.rw.me { border-top: 1px solid var(--accent-soft); margin-top: .3rem; padding-top: .45rem; }
-.cell.me { border-top: 1px solid var(--accent-soft); margin-top: .3rem; padding-top: .45rem; align-self: stretch; align-items: center; }
-.rw.me b { color: var(--accent); font-size: 1.05rem; }
-.rw.me span { color: var(--accent); opacity: .8; }
+.rw.mine { border-top: 1px solid var(--accent-soft); margin-top: .3rem; padding-top: .45rem; }
+.cell.mine { border-top: 1px solid var(--accent-soft); margin-top: .3rem; padding-top: .45rem; align-self: stretch; align-items: center; }
+.rw.mine b { color: var(--accent); font-size: 1.05rem; }
+.rw.mine span { color: var(--accent); opacity: .8; }
 .glow { background: var(--accent); opacity: 1; box-shadow: 0 0 12px var(--accent); animation: pop 2.4s ease-in-out infinite; }
 
 .legend { display: flex; gap: 1.6rem; font-family: var(--font-mono); font-size: .7rem; opacity: .6; }

@@ -3,17 +3,14 @@
 const parts = [
   {
     n: '01', tone: 'sun', icon: 'net', t: 'Interpretabilidad',
-    claim: 'Usamos modelos que no entendemos',
     out: 'el cómo, no sólo el qué',
   },
   {
     n: '02', tone: 'leaf', icon: 'fold', t: 'AlphaFold 3',
-    claim: 'Un modelo central para la biología',
     out: 'en qué se basa cada predicción',
   },
   {
     n: '03', tone: 'coral', icon: 'gap', t: 'Trabajo previo',
-    claim: 'Nadie sigue una feature hasta la estructura 3D',
     out: 'feature → coords 3D',
   },
 ]
@@ -25,6 +22,9 @@ const parts = [
       <div v-for="(p, i) in parts" :key="p.n" class="col" :class="`t-${p.tone}`" :style="{ animationDelay: `${i * 120}ms`, viewTransitionName: `mot-${i + 1}` }">
         <div class="head">
           <span class="num">{{ p.n }}</span>
+        </div>
+        <div class="title">{{ p.t }}</div>
+        <div class="pic">
           <svg class="ico" viewBox="0 0 40 40" aria-hidden="true">
             <template v-if="p.icon === 'net'">
               <line x1="8" y1="10" x2="20" y2="20" /><line x1="8" y1="30" x2="20" y2="20" />
@@ -47,8 +47,6 @@ const parts = [
             </template>
           </svg>
         </div>
-        <div class="title">{{ p.t }}</div>
-        <div class="claim">{{ p.claim }}</div>
         <div class="out"><span class="arr">→</span>{{ p.out }}</div>
       </div>
     </div>
@@ -69,15 +67,15 @@ const parts = [
 
 .head { display: flex; align-items: flex-start; justify-content: space-between; }
 .num { font-family: var(--font-display); font-size: 2.1rem; line-height: 1; color: var(--c); text-shadow: 0 0 18px var(--cs); }
-.ico { width: 2.2rem; height: 2.2rem; overflow: visible; }
-.ico line, .ico circle, .ico rect, .ico path { fill: none; stroke: var(--ink); stroke-width: 1.3; opacity: .7; }
+.pic { flex: 1; display: grid; place-items: center; padding: .8rem 0; }
+.ico { width: 7rem; height: 7rem; overflow: visible; }
+.ico line, .ico circle, .ico rect, .ico path { fill: none; stroke: var(--ink); stroke-width: 1.1; opacity: .7; }
 .ico .bb { stroke-linecap: round; }
 .ico .dash { stroke: var(--c); stroke-dasharray: 2 2; opacity: 1; }
 .ico .hot { stroke: var(--c); fill: var(--c); opacity: 1; }
 .ico .blink { animation: blink 1.4s steps(1) infinite; }
 
 .title { font-family: var(--font-mono); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--c); margin-top: .6rem; }
-.claim { font-size: 1.4rem; font-weight: 300; line-height: 1.3; margin-top: .5rem; }
 
 
 .out { font-family: var(--font-mono); font-size: .74rem; color: var(--c); margin-top: auto; padding-top: .55rem; border-top: 1px dashed var(--cs); }
