@@ -136,7 +136,7 @@ class: theme-solar tone-leaf
 <p class="note refs mt-2">h' = h_B + m ⊙ (h_A − h_B) · m = token del nombre, capa ℓ · variantes: ablación · rescate · steering</p>
 
 ---
-class: theme-solar tone-leaf ts-slide
+class: theme-solar tone-violet ts-slide
 ---
 
 # Tesis

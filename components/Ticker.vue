@@ -17,6 +17,7 @@ const palette: Record<string, string> = {
   'tone-leaf': '#8fe36a',
   'tone-teal': '#3fd9c7',
   'tone-coral': '#ff6f59',
+  'tone-violet': '#b98cff',
 }
 const color = computed(() => {
   const cls = String(currentSlideRoute.value?.meta?.slide?.frontmatter?.class ?? '')

@@ -51,12 +51,12 @@ const HOT = 8
 .flow { stroke: var(--accent); stroke-width: 1.6; stroke-dasharray: 5 5; opacity: .7; }
 .ah { fill: var(--accent); }
 .cell { fill: var(--ink); opacity: .14; }
-.hot { fill: var(--sun); filter: drop-shadow(0 0 6px var(--sun)); }
-.ring { fill: none; stroke: var(--sun); stroke-width: 1.5; animation: ring 2s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+.hot { fill: var(--accent); filter: drop-shadow(0 0 6px var(--accent)); }
+.ring { fill: none; stroke: var(--accent); stroke-width: 1.5; animation: ring 2s ease-out infinite; transform-box: fill-box; transform-origin: center; }
 @keyframes ring { from { opacity: .9; transform: scale(.6); } to { opacity: 0; transform: scale(1.8); } }
 .chain { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; opacity: .55; }
-.res { fill: var(--sun); filter: drop-shadow(0 0 5px var(--sun)); }
-.d { stroke: var(--sun); stroke-width: 1.6; stroke-dasharray: 4 4; }
-.ij { fill: var(--sun); font-family: var(--font-mono); font-size: 13px; font-style: italic; }
+.res { fill: var(--accent); filter: drop-shadow(0 0 5px var(--accent)); }
+.d { stroke: var(--accent); stroke-width: 1.6; stroke-dasharray: 4 4; }
+.ij { fill: var(--accent); font-family: var(--font-mono); font-size: 13px; font-style: italic; }
 @media (prefers-reduced-motion: reduce) { .ring { animation: none; } }
 </style>

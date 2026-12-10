@@ -8,6 +8,7 @@
   --leaf: #8fe36a;    /* clorofila */
   --teal: #3fd9c7;    /* teal cyber */
   --coral: #ff6f59;   /* coral · error / pérdida */
+  --violet: #b98cff;  /* violeta */
   --dim: #23382c;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
   --font-body: "Inter", system-ui, sans-serif;
@@ -84,6 +85,7 @@
 .slidev-layout.tone-leaf  { --accent: var(--leaf);  --accent-soft: rgba(143,227,106,.2); --accent-2: var(--sun); }
 .slidev-layout.tone-teal  { --accent: var(--teal);  --accent-soft: rgba(63,217,199,.2);  --accent-2: var(--leaf); }
 .slidev-layout.tone-coral { --accent: var(--coral); --accent-soft: rgba(255,111,89,.2);  --accent-2: var(--sun); }
+.slidev-layout.tone-violet { --accent: var(--violet); --accent-soft: rgba(185,140,255,.2); --accent-2: var(--violet); }
 
 /* mermaid sobre fondo oscuro */
 .slidev-layout .mermaid { display: flex; justify-content: center; }
@@ -215,7 +217,7 @@
 /* tesis: oración legible y contenido repartido en todo el alto */
 .slidev-layout.ts-slide { display: flex; flex-direction: column; }
 .slidev-layout .ts-quote { font-size: 1.6rem; font-weight: 300; line-height: 1.45; color: var(--ink); opacity: 1; margin: .2rem 0 0; max-width: 56rem; }
-.slidev-layout .ts-quote b { color: var(--leaf); font-weight: 500; }
+.slidev-layout .ts-quote b { color: var(--accent); font-weight: 500; }
 .slidev-layout.ts-slide .ts-strip { margin: auto 0; }
 
 /* la intervención: f = g∘h → h' → g(h) vs g(h') */
