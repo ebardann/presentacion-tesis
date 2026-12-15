@@ -6,19 +6,22 @@ const props = withDefaults(defineProps<{
   image: string // nombre del archivo en assets/, p.ej. "closing-bg.png"
   opacity?: number
   dim?: number // oscurecido central (0–1) para que el texto se lea
-}>(), { opacity: 0.7, dim: 0.55 })
+  still?: boolean // imagen fija: sin glitch, barra ni scanlines
+}>(), { opacity: 0.7, dim: 0.55, still: false })
 
 const images = import.meta.glob('../assets/*.{png,jpg,jpeg,webp}', { eager: true, import: 'default' }) as Record<string, string>
 const src = computed(() => images[`../assets/${props.image}`])
 </script>
 
 <template>
-  <div class="glitch-bg" :style="{ '--o': opacity, '--dim': dim }">
+  <div class="glitch-bg" :class="{ still }" :style="{ '--o': opacity, '--dim': dim }">
     <img :src="src" class="layer base" alt="">
-    <img :src="src" class="layer g1" alt="">
-    <img :src="src" class="layer g2" alt="">
-    <div class="bar" />
-    <div class="scan" />
+    <template v-if="!still">
+      <img :src="src" class="layer g1" alt="">
+      <img :src="src" class="layer g2" alt="">
+      <div class="bar" />
+      <div class="scan" />
+    </template>
     <div class="shade" />
   </div>
 </template>
@@ -27,6 +30,7 @@ const src = computed(() => images[`../assets/${props.image}`])
 .glitch-bg { position: absolute !important; inset: 0; overflow: hidden; z-index: 0 !important; pointer-events: none; }
 .layer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .base { opacity: var(--o); animation: jolt 5s infinite steps(1); }
+.still .base { animation: none; filter: saturate(.7); }
 
 /* copias tintadas: aparecen solo durante las ráfagas */
 .g1, .g2 { opacity: 0; mix-blend-mode: screen; }

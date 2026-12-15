@@ -1,12 +1,12 @@
 <script setup lang="ts">
-// Tesis en tres íconos: AF3 congelado → intervenir una feature → cambio en la geometría 3D.
+// Tesis en tres íconos: AF3 congelado → intervenir una característica → cambio en la geometría 3D.
 const N = 5, S = 15
 const grid = Array.from({ length: N * N }, (_, k) => ({ x: 450 - (N * S) / 2 + (k % N) * S, y: 28 + Math.floor(k / N) * S }))
 const HOT = 8
 </script>
 
 <template>
-  <svg class="ts" viewBox="66 12 784 132" role="img" aria-label="AF3 congelado, intervenir una feature, cambio en la geometría 3D">
+  <svg class="ts" viewBox="66 12 784 132" role="img" aria-label="AF3 congelado, intervenir una característica, cambio en la geometría 3D">
     <defs>
       <marker id="ts-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
         <path d="M0,0 L10,5 L0,10 z" class="ah" />
@@ -24,10 +24,10 @@ const HOT = 8
 
     <line x1="236" y1="65" x2="372" y2="65" class="flow" marker-end="url(#ts-arr)" />
 
-    <!-- 2 · intervenir una feature -->
+    <!-- 2 · intervenir una característica -->
     <rect v-for="(g, k) in grid" :key="k" :x="g.x" :y="g.y" width="12" height="12" rx="2" :class="k === HOT ? 'hot' : 'cell'" />
     <circle :cx="grid[HOT].x + 6" :cy="grid[HOT].y + 6" r="10" class="ring" />
-    <text x="450" y="134" class="lab" text-anchor="middle">intervenir una feature</text>
+    <text x="450" y="134" class="lab" text-anchor="middle">intervenir una característica</text>
 
     <line x1="528" y1="65" x2="664" y2="65" class="flow" marker-end="url(#ts-arr)" />
 

@@ -2,7 +2,7 @@
 // Dos enfoques de interpretabilidad mecanística, dibujados con la misma escalera de tres niveles
 // (concepto · intermedio · neuronas) para que se lea la dirección:
 // A · bottom-up: se parte de las neuronas, se arma un circuito y se sube hasta un concepto (todavía "?").
-// B · top-down: se parte de un concepto hipotetizado, se baja a una feature (SAE / probe) y se ubica en las neuronas.
+// B · top-down: se parte de un concepto hipotetizado, se baja a una característica (SAE / probe) y se ubica en las neuronas.
 
 const Y = { top: 30, mid: 90, bot: 148 }
 const neurons = Array.from({ length: 10 }, (_, k) => 128 + k * 22)
@@ -24,7 +24,7 @@ const aPaths = [
 // --- B · top-down ---
 const atoms = Array.from({ length: 7 }, (_, k) => 158 + k * 22)
 const atomHot = 3
-// la feature se reparte en varias neuronas con distinta intensidad (superposición)
+// la característica se reparte en varias neuronas con distinta intensidad (superposición)
 const bW = [0.15, 0.55, 0.1, 0.9, 0.3, 0.7, 0.1, 0.45, 0.2, 0.1]
 const bPaths = [3, 5, 1].map(k => `M224,${Y.top + 14} L${atoms[atomHot]},${Y.mid} L${neurons[k]},${Y.bot}`)
 </script>
@@ -68,27 +68,27 @@ const bPaths = [3, 5, 1].map(k => `M224,${Y.top + 14} L${atoms[atomHot]},${Y.mid
 
     <!-- B · top-down -->
     <div class="panel">
-      <div class="hd"><span class="n">02</span><span class="t">Partir de features hipotetizadas</span></div>
+      <div class="hd"><span class="n">02</span><span class="t">Partir de una hipótesis</span></div>
       <div class="tag">top-down · desde la hipótesis</div>
-      <svg viewBox="0 0 380 170" class="fig" aria-label="top-down: desde un concepto hipotetizado se baja a una feature y se la ubica en las neuronas">
+      <svg viewBox="0 0 380 170" class="fig" aria-label="top-down: desde un concepto hipotetizado se baja a una característica y se la ubica en las neuronas">
         <defs>
           <marker id="ta-dn" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fa" /></marker>
         </defs>
         <line x1="24" :y1="Y.top - 8" x2="24" :y2="Y.bot + 6" class="axis" marker-end="url(#ta-dn)" />
         <text x="40" :y="Y.top + 4" class="lv">hipótesis</text>
-        <text x="40" :y="Y.mid + 4" class="lv">feature</text>
+        <text x="40" :y="Y.mid + 4" class="lv">característica</text>
         <text x="40" :y="Y.bot + 4" class="lv">neuronas</text>
 
         <!-- concepto conocido de antemano -->
         <rect x="174" :y="Y.top - 16" width="100" height="30" rx="15" class="concept" />
         <text x="224" :y="Y.top + 4" class="cc" text-anchor="middle">contacto i–j</text>
 
-        <!-- diccionario de features (SAE / probe) -->
+        <!-- diccionario de características (SAE / probe) -->
         <line x1="224" :y1="Y.top + 14" :x2="atoms[atomHot]" :y2="Y.mid - 8" class="eh" />
         <rect v-for="(x, k) in atoms" :key="'a' + k" :x="x - 8" :y="Y.mid - 8" width="16" height="16" rx="3" :class="k === atomHot ? 'atom-h' : 'atom'" />
         <text :x="atoms[6] + 18" :y="Y.mid + 4" class="lv dim">SAE · probe</text>
 
-        <!-- la feature se reparte en las neuronas -->
+        <!-- la característica se reparte en las neuronas -->
         <line v-for="(x, k) in neurons" :key="'b' + k" :x1="atoms[atomHot]" :y1="Y.mid + 8" :x2="x" :y2="Y.bot - 6" class="eh" :style="{ opacity: bW[k] }" />
         <circle v-for="(x, k) in neurons" :key="'m' + k" :cx="x" :cy="Y.bot" r="6" class="n" />
         <circle v-for="(x, k) in neurons" :key="'mh' + k" :cx="x" :cy="Y.bot" r="6" class="nh" :style="{ opacity: bW[k] }" />

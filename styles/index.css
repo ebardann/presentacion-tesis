@@ -65,13 +65,13 @@
 .chip { font-family: var(--font-mono); font-size: .8rem; padding: .3rem .7rem; border: 1px solid currentColor; border-radius: 999px; opacity: .75; }
 
 .box { border: 1px solid var(--accent-soft); border-radius: 6px; padding: .8rem 1rem; background: rgba(0,0,0,.25); }
-.box.hot { border-color: var(--accent); box-shadow: 0 0 25px var(--accent-soft); }
+.box.hot { border-color: var(--accent); }
 .slidev-layout .note, .note { font-family: var(--font-mono); font-size: .85rem; opacity: .7; letter-spacing: .02em; }
 .slidev-layout pre.ascii, .ascii { margin: 0; background: transparent; font-family: var(--font-mono); font-size: .85rem; line-height: 1.25; white-space: pre; opacity: .85; color: var(--accent); }
 .slidev-layout .big-quote, .big-quote { font-size: 1.45rem; font-weight: 200; line-height: 1.45; margin: 0; }
 
 /* ---------- tema único: solar/cyber punk ---------- */
-.slidev-layout.theme-solar h1 { text-shadow: 0 0 22px color-mix(in srgb, var(--accent) 35%, transparent); }
+.slidev-layout.theme-solar h1 { text-shadow: none; }
 .slidev-layout.theme-solar h3 { color: var(--accent-2); }
 .slidev-layout.theme-solar::after {
   content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
@@ -253,6 +253,7 @@
 /* conclusión */
 .slidev-layout.cc-slide { display: flex; flex-direction: column; }
 .slidev-layout .cc-quote { font-size: 1.75rem; font-weight: 300; line-height: 1.4; color: var(--ink); opacity: 1; max-width: 54rem; margin: auto 0; }
+.slidev-layout .note.cc-caveat { margin: 0 0 1rem; font-size: .8rem; }
 .slidev-layout .cc-quote b { color: var(--accent); font-weight: 500; }
 .slidev-layout .cc-quote i { font-style: normal; color: var(--sun); }
 
@@ -262,3 +263,15 @@
 .slidev-layout.ex-slide .ex-center { margin: auto 0; }
 .slidev-layout.ex-slide .ex-unit { position: absolute !important; top: 2.6rem; right: 3rem; text-align: right; font-family: var(--font-mono); font-size: .78rem; line-height: 1.5; opacity: .75; padding: .4rem .8rem; border: 1px solid var(--accent-soft); border-radius: 6px; }
 .slidev-layout.ex-slide .ex-unit b { color: var(--accent); font-size: 1rem; }
+
+/* cierre */
+.slidev-layout .closing-title { font-size: 3.6rem; color: var(--ink); margin-bottom: .4rem; }
+.slidev-layout .closing-sub { font-size: 1.3rem; opacity: .75; margin: 0; }
+.slidev-layout .closing-author { font-size: .9rem; opacity: .55; margin-top: 2.4rem; }
+
+/* ¿qué es una característica? */
+.slidev-layout.fd-slide { display: flex; flex-direction: column; }
+.slidev-layout.fd-slide .lead { max-width: 52rem; color: var(--ink); opacity: 1; }
+.slidev-layout.fd-slide .fd-center { margin: auto 0 0; }
+.slidev-layout .fd-key { text-align: center; font-size: 1.45rem; font-weight: 300; margin: 1.6rem 0 auto; }
+.slidev-layout .note.fd-ref { text-align: center; margin: 0 0 auto; }

@@ -1,7 +1,7 @@
 <script setup lang="ts">
-// Cuatro conceptos de MI como mini-ilustraciones: feature · superposición · circuito · intervención.
+// Cuatro conceptos de MI como mini-ilustraciones: característica · superposición · circuito · intervención.
 
-// 01 · feature: nube de activaciones alineada con una dirección
+// 01 · característica: nube de activaciones alineada con una dirección
 const O = { x: 28, y: 122 }
 const dir = { x: 150, y: 38 }
 const pts = Array.from({ length: 18 }, (_, i) => {
@@ -11,7 +11,7 @@ const pts = Array.from({ length: 18 }, (_, i) => {
   return { x: O.x + (dir.x - O.x) * t + r * 0.5, y: O.y + (dir.y - O.y) * t + r * 0.6 }
 })
 
-// 02 · superposición: 5 features en un espacio de 2 neuronas
+// 02 · superposición: 5 características en un espacio de 2 neuronas
 const sup = ['var(--sun)', 'var(--teal)', 'var(--leaf)', 'var(--coral)', 'var(--ink)'].map((c, k) => {
   const a = -Math.PI / 2 + (k * 2 * Math.PI) / 5
   return { c, x2: 100 + Math.cos(a) * 52, y2: 78 + Math.sin(a) * 52 }
@@ -32,7 +32,7 @@ const shapeB = 'M128,112 C134,60 168,58 172,86 C176,112 140,112 150,84'
 
 <template>
   <div class="mic4">
-    <!-- 01 feature -->
+    <!-- 01 característica -->
     <figure>
       <svg viewBox="0 0 200 150">
         <defs>
@@ -44,7 +44,7 @@ const shapeB = 'M128,112 C134,60 168,58 172,86 C176,112 140,112 150,84'
         <line :x1="O.x" :y1="O.y" :x2="dir.x" :y2="dir.y" class="dir" marker-end="url(#mc-a)" />
         <text :x="dir.x + 4" :y="dir.y - 6" class="tl">hélice α</text>
       </svg>
-      <figcaption><b>feature</b><span>una dirección = una propiedad</span></figcaption>
+      <figcaption><b>característica</b><span>una dirección = una propiedad</span></figcaption>
     </figure>
 
     <!-- 02 superposición -->
@@ -59,7 +59,7 @@ const shapeB = 'M128,112 C134,60 168,58 172,86 C176,112 140,112 150,84'
           <circle v-for="(s, k) in sup" :key="'c' + k" :cx="s.x2" :cy="s.y2" r="4" :fill="s.c" />
         </g>
       </svg>
-      <figcaption><b>superposición</b><span>5 features · 2 neuronas</span></figcaption>
+      <figcaption><b>superposición</b><span>5 características · 2 neuronas</span></figcaption>
     </figure>
 
     <!-- 03 circuito -->

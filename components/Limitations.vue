@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // Discusión y limitaciones: cuatro riesgos, cada uno con un ícono pequeño.
 const items = [
-  { k: 'dist', t: 'información distribuida', d: 'puede no existir una feature pequeña y localizada' },
+  { k: 'dist', t: 'información distribuida', d: 'puede no existir una característica pequeña y localizada' },
   { k: 'bio', t: 'predictor ≠ biología', d: 'el mecanismo describe a AF3, no al plegamiento real' },
   { k: 'noise', t: 'daño genérico', d: 'un cambio puede ser ruido → controles de igual norma' },
   { k: 'mem', t: 'cómputo', d: '~30 GiB de tensores pair por proteína' },

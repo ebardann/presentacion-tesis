@@ -2,13 +2,13 @@
 // Tabla de contenidos: siete secciones como un recorrido, cada una con su tono y su pregunta.
 // `from` = primera slide de la sección (routerMode: hash → #/n).
 const sections = [
-  { n: '01', t: 'Contexto', q: '¿de dónde partimos?', tone: 'leaf', from: 4, to: 9, icon: 'fold' },
-  { n: '02', t: 'Motivación', q: '¿por qué importa?', tone: 'coral', from: 10, to: 12, icon: 'net' },
-  { n: '03', t: 'Problema', q: '¿qué falta?', tone: 'sun', from: 13, to: 13, icon: 'papers' },
-  { n: '04', t: 'Solución', q: '¿qué propongo?', tone: 'teal', from: 14, to: 15, icon: 'patch' },
-  { n: '05', t: 'Resultado esperado', q: '¿qué espero encontrar?', tone: 'leaf', from: 16, to: 17, icon: 'layers' },
-  { n: '06', t: 'Discusión y limitaciones', q: '¿qué puede fallar?', tone: 'coral', from: 18, to: 18, icon: 'warn' },
-  { n: '07', t: 'Conclusión', q: '¿qué aporta?', tone: 'sun', from: 19, to: 19, icon: 'progress' },
+  { n: '01', t: 'Contexto', q: '¿de dónde partimos?', tone: 'leaf', from: 4, to: 10, icon: 'fold' },
+  { n: '02', t: 'Motivación', q: '¿por qué importa?', tone: 'coral', from: 11, to: 13, icon: 'net' },
+  { n: '03', t: 'Problema', q: '¿qué falta?', tone: 'sun', from: 14, to: 14, icon: 'papers' },
+  { n: '04', t: 'Solución', q: '¿qué propongo?', tone: 'teal', from: 15, to: 16, icon: 'patch' },
+  { n: '05', t: 'Resultado esperado', q: '¿qué espero encontrar?', tone: 'leaf', from: 17, to: 18, icon: 'layers' },
+  { n: '06', t: 'Discusión y limitaciones', q: '¿qué puede fallar?', tone: 'coral', from: 19, to: 19, icon: 'warn' },
+  { n: '07', t: 'Conclusión', q: '¿qué aporta?', tone: 'sun', from: 20, to: 20, icon: 'progress' },
 ]
 const grid = Array.from({ length: 16 }, (_, k) => ({ r: Math.floor(k / 4), c: k % 4 }))
 </script>
@@ -103,7 +103,7 @@ const grid = Array.from({ length: 16 }, (_, k) => ({ r: Math.floor(k / 4), c: k 
 .ico .cell { fill: var(--ink); stroke: none; opacity: .15; }
 .ico .cell.hot-fill { fill: var(--c); opacity: 1; }
 .ico text.q { fill: var(--c); font-family: var(--font-mono); font-size: 13px; }
-.ico .blink { animation: blink 1.4s steps(1) infinite; }
+.ico .blink { animation: none; }
 
 .title { font-size: 1.1rem; font-weight: 400; margin-top: .75rem; line-height: 1.2; }
 .q { font-family: var(--font-mono); font-size: .72rem; color: var(--c); margin-top: .3rem; letter-spacing: .02em; }

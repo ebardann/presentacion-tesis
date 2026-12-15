@@ -11,7 +11,7 @@ const parts = [
   },
   {
     n: '03', tone: 'coral', icon: 'gap', t: 'Trabajo previo',
-    out: 'feature → coords 3D',
+    out: 'característica → coords 3D',
   },
 ]
 </script>
@@ -39,7 +39,7 @@ const parts = [
               <line x1="11" y1="15" x2="27" y2="22" class="dash" />
             </template>
             <template v-else>
-              <!-- dos piezas que no se tocan: feature (izq.) · coordenadas (der.) -->
+              <!-- dos piezas que no se tocan: característica (izq.) · coordenadas (der.) -->
               <rect x="3" y="13" width="13" height="14" rx="2" />
               <rect x="24" y="13" width="13" height="14" rx="2" />
               <line x1="16" y1="20" x2="24" y2="20" class="dash" />
@@ -73,7 +73,7 @@ const parts = [
 .ico .bb { stroke-linecap: round; }
 .ico .dash { stroke: var(--c); stroke-dasharray: 2 2; opacity: 1; }
 .ico .hot { stroke: var(--c); fill: var(--c); opacity: 1; }
-.ico .blink { animation: blink 1.4s steps(1) infinite; }
+.ico .blink { animation: none; }
 
 .title { font-family: var(--font-mono); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--c); margin-top: .6rem; }
 

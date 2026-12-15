@@ -2,10 +2,11 @@
 theme: default
 colorSchema: dark
 routerMode: hash
-title: mecanismos causales dentro de alphafold 3
+title: Mecanismos causales dentro de AlphaFold 3
 info: |
-  tesis · activation patching sobre un AF3 congelado.
-  de una feature interna a un cambio selectivo y reproducible en la geometría 3D final.
+  Activation patching sobre un AlphaFold 3 congelado:
+  de una característica interna a un cambio selectivo y reproducible en la geometría 3D final.
+  Emilio Bardán · Diciembre 2026.
 fonts:
   sans: Inter
   serif: Cinzel
@@ -20,13 +21,15 @@ class: theme-solar tone-sun
 ---
 
 <Cover
-  title="AlphaFold3"
-  :status="['Interpretabilidad', 'AF3', 'Activation Patching']"
-  :sub="['mecanismos causales', 'características', 'geometría 3D']"
-  author="Emilio Bardán - tesis - 2026"
+  kicker="Comunicación Profesional para Matemáticas Aplicadas"
+  title="Mecanismos causales dentro de AlphaFold 3"
+  subtitle="Activation patching para conectar una característica interna con la geometría 3D predicha"
+  author="Emilio Bardán"
+  :meta="['Presentación final', 'Diciembre 2026']"
 />
 
 <!--
+Completar en la portada: meta → universidad, docente, fecha.
 Basado en el field assessment del 14 oct 2026 (assessment.pdf).
 -->
 
@@ -40,12 +43,12 @@ class: theme-solar tone-leaf sum-slide
 
 <p class="sum-lead">
 AlphaFold 3 predice estructuras con gran precisión, pero no sabemos <b>cómo</b> lo decide.
-Esta tesis interviene sus activaciones internas para encontrar <b>qué feature causa</b> un cambio concreto en la estructura 3D final.
+Esta tesis interviene sus activaciones internas para encontrar <b>qué característica causa</b> un cambio concreto en la estructura 3D final.
 </p>
 
 
 <!--
-Resumen en una frase: conectar una feature o vía interna de AF3 con un cambio selectivo y reproducible en las
+Resumen en una frase: conectar una característica o vía interna de AF3 con un cambio selectivo y reproducible en las
 coordenadas generadas por difusión (no sólo en el distograma).
 Selectivo: cambia el contacto objetivo y el resto de la estructura se preserva.
 Reproducible: se sostiene entre seeds, controles pareados y proteínas held-out.
@@ -57,7 +60,7 @@ activación del run profundo al superficial y medimos si el contacto vuelve.
 class: theme-solar tone-teal toc-slide
 ---
 
-# Indice
+# Índice
 
 <TocMap class="toc-center" />
 
@@ -109,12 +112,30 @@ clicks: 1
 <p class="note refs">Barez et al. · Understanding AI from the Inside · §4.1</p>
 
 ---
+class: theme-solar tone-leaf fd-slide
+---
+
+# ¿Qué es una característica?
+
+<FeatureDefs class="fd-center" />
+
+<p class="fd-key">Una <b>unidad fundamental de representación</b>.</p>
+
+<!--
+La interpretabilidad mecanística busca entender características, idealmente asociadas a conceptos interpretables por humanos.
+Visión tradicional (Bishop, 2006): un atributo de los datos de entrada, con significado semántico.
+Visión amplia: cualquier propiedad medible de un fenómeno, aunque no sea interpretable por humanos; basta que la red la perciba.
+Ilustración: cada punto es una activación en el espacio de neuronas (n₁, n₂); la característica es una dirección.
+Todavía no hay una definición consensuada, pero sí en que es la unidad fundamental de representación.
+-->
+
+---
 class: theme-solar tone-teal two-slide
 ---
 
 # Dos enfoques
 
-<Slashes :items="['desde la red',  'desde las features']" />
+<Slashes :items="['desde la red',  'desde las características']" />
 
 <TwoApproaches class="two-center" />
 
@@ -133,7 +154,7 @@ class: theme-solar tone-leaf
 
 <ContrastPatching class="mt-3" />
 
-<p class="note refs mt-2">h' = h_B + m ⊙ (h_A − h_B) · m = token del nombre, capa ℓ · variantes: ablación · rescate · steering</p>
+<p class="note refs mt-2">Ejemplo en un LLM · h' = h_B + m ⊙ (h_A − h_B) · m = token del nombre, capa ℓ · variantes: ablación, rescate, steering</p>
 
 ---
 class: theme-solar tone-violet ts-slide
@@ -143,7 +164,7 @@ class: theme-solar tone-violet ts-slide
 
 <p class="ts-quote">
 Usar <b>activation patching</b> sobre un <b>AlphaFold 3 congelado</b> para conectar
-<b>una feature o vía interna</b> con un <b>cambio selectivo y reproducible</b>
+<b>una característica o vía interna</b> con un <b>cambio selectivo y reproducible</b>
 en las coordenadas 3D generadas por difusión.
 </p>
 
@@ -171,8 +192,8 @@ entre lo que hacen y lo que entendemos crece con la escala (Barez et al.). La MI
 Base para diseño de fármacos y enzimas; Nobel de Química 2024 (Hassabis, Jumper; con Baker). Si se usa para decidir,
 importa saber en qué evidencia interna se apoya cada predicción.
 03 La brecha: AlphaInterp (Feldman & Skolnick 2026) edita el pair final y cambia la entropía del distograma, no las
-coordenadas de difusión. Pair scaling (Suzuki & Amagasa 2026) es una perilla global que edita todas las features a la vez.
-SAEs en proteínas (PairSAE, InterPLM) descubren features pero casi no intervienen. Esa es la oportunidad (assessment p.5).
+coordenadas de difusión. Pair scaling (Suzuki & Amagasa 2026) es una perilla global que edita todas las características a la vez.
+SAEs en proteínas (PairSAE, InterPLM) descubren características pero casi no intervienen. Esa es la oportunidad (assessment p.5).
 -->
 
 ---
@@ -234,12 +255,12 @@ class: theme-solar tone-coral pw-slide
 <p class="note pw-key">Nadie conecta una característica <b>localizada</b> con las <b>coordenadas 3D</b> finales.</p>
 
 <!--
-InterPLM · Adams et al. · ESM-2: features interpretables en PLMs; sobre el lenguaje, no el plegador.
-PairSAE · Migliorini et al. 2026 · Boltz-2: SAE sobre pair comprimido, features alineadas con anotaciones; sin intervenciones, sin MSAs.
+InterPLM · Adams et al. · ESM-2: características interpretables en PLMs; sobre el lenguaje, no el plegador.
+PairSAE · Migliorini et al. 2026 · Boltz-2: SAE sobre pair comprimido, características alineadas con anotaciones; sin intervenciones, sin MSAs.
 SAEFold · Parsan et al. 2025 · ESMFold: edit SAE aumenta accesibilidad al solvente; ¿estado válido o daño / desorden? (por eso coords = parcial).
 AlphaInterp · Feldman & Skolnick 2026 · AF3: probes en H y Z; edits PCA del pair final cambian la entropía del distograma, no las coordenadas de difusión.
-Pair scaling · Suzuki & Amagasa 2026 · AF3 + Boltz-2: escalar Z amplía el sampling y recupera estados alternativos (86 proteínas); perilla global, edita todas las features a la vez.
-El descubrimiento de features está más maduro que la explicación a nivel circuito. Contribución: explicar un efecto selectivo y su transmisión, con held-out y controles.
+Pair scaling · Suzuki & Amagasa 2026 · AF3 + Boltz-2: escalar Z amplía el sampling y recupera estados alternativos (86 proteínas); perilla global, edita todas las características a la vez.
+El descubrimiento de características está más maduro que la explicación a nivel circuito. Contribución: explicar un efecto selectivo y su transmisión, con held-out y controles.
 -->
 
 ---
@@ -316,7 +337,7 @@ import ExpectedResult from './components/ExpectedResult.vue'
 <!--
 Niveles de evidencia (assessment p.3). Cada afirmación dice a cuál llega.
 Decodificable: un probe lee el contacto desde Z_ij. No es causal.
-Causal: copiar la feature del run con MSA profundo al run con MSA superficial devuelve el contacto en las
+Causal: copiar la característica del run con MSA profundo al run con MSA superficial devuelve el contacto en las
 coordenadas finales (no sólo en el distograma), y la ablación lo quita; el rescate lo restaura.
 Mecanístico: path patching muestra por qué bloques / componentes (triangle updates vs attention) viaja la señal
 hasta la difusión.
@@ -348,7 +369,7 @@ Con MSA profundo el contacto está (6.2 Å < τ); con MSA superficial se pierde 
 Copiar Z_ij en el bloque ℓ desde la corrida profunda a la superficial lo devuelve (7.1 Å): recupera ~89 % de la
 distancia, (14.1 − 7.1) / (14.1 − 6.2).
 Controles: una dirección aleatoria de igual norma no lo recupera (13.8 Å) → no es daño genérico; la ablación en la
-corrida profunda lo rompe (12.6 Å) → la feature es necesaria, no sólo suficiente.
+corrida profunda lo rompe (12.6 Å) → la característica es necesaria, no sólo suficiente.
 Selectivo: lDDT fuera de (i, j) ≈ 0.98, el resto de la estructura no cambia. Reproducible: mismo efecto en 5 / 5 seeds.
 Nivel de evidencia: causal. Para llegar a mecanístico falta path patching.
 -->
@@ -383,9 +404,11 @@ class: theme-solar tone-teal cc-slide
 # Conclusión
 
 <p class="cc-quote">
-Conectar <b>una feature interna</b> de AlphaFold 3 con un <b>cambio selectivo</b> en la <b>estructura 3D final</b>:
+Conectar <b>una característica interna</b> de AlphaFold 3 con un <b>cambio selectivo</b> en la <b>estructura 3D final</b>:
 pasar de <i>qué</i> predice a <i>cómo</i> lo decide.
 </p>
+
+<p class="note cc-caveat">Alcance: "AF3 usa la característica x para acercar i y j" ≠ "así se pliega la proteína". El mecanismo describe al predictor, no la biología.</p>
 
 
 ---
@@ -393,12 +416,10 @@ layout: center
 class: theme-solar tone-teal text-center
 ---
 
-<GlitchBg image="closing-bg-solar.png" :opacity="0.75" :dim="0.6" />
+<GlitchBg image="closing-bg-solar.png" still :opacity="0.35" :dim="0.75" />
 
-# <span class="glitch" data-text="gracias">Gracias</span>
+<h1 class="closing-title">Gracias</h1>
 
-<p class="big-quote mt-6" style="opacity:.85">
-"AF3 usa la feature x para acercar i y j"<br/>
-<span style="opacity:.5">≠</span><br/>
-"así se pliega la proteína"
-</p>
+<p class="closing-sub">¿Preguntas?</p>
+
+<p class="closing-author">Emilio Bardán · Mecanismos causales dentro de AlphaFold 3</p>

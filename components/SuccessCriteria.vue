@@ -5,7 +5,7 @@
 const cols = [
   {
     k: 'ok', tone: 'leaf', q: 'cuándo funciona',
-    d: 'copiar la feature devuelve el contacto (i,\u00a0j)',
+    d: 'copiar la característica devuelve el contacto (i,\u00a0j)',
     items: [
       { n: 'probe', w: '¿una dirección en Z_ij predice el contacto?', lv: 'decodificable' },
       { n: 'patch / rescate', w: 'copiarla del MSA profundo lo recupera', lv: 'causal' },
@@ -27,7 +27,7 @@ const cols = [
     items: [
       { n: 'no-change patch', w: "h' = h → mismo output bit a bit" },
       { n: 'edits random', w: 'igual norma → descarta daño genérico' },
-      { n: 'pair-scaling', w: 'la perilla global cambia todo; la feature no' },
+      { n: 'pair-scaling', w: 'la perilla global cambia todo; la característica no' },
     ],
   },
 ]
