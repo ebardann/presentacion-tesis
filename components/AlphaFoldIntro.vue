@@ -51,7 +51,9 @@ const END = Math.max(...foldStart) + FOLD   // ≈ 4.0 s
 const SPEED = 0.5 // 1 = velocidad original (~4 s); 0.5 = la mitad de rápido (~8 s)
 const HOLD = 0.7 // fin de la entrada: cadena recta completa, todavía sin plegar
 const t = ref(HOLD) // segundos de animación; 99 = estado final
-const reduced = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+// en export (PDF/PNG) Slidev marca <html class="print">: sin animación, directo al estado final
+const isPrint = () => document.documentElement.classList.contains('print')
+const reduced = () => isPrint() || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 let raf = 0
 // anima t desde `from` hasta `to` (a velocidad SPEED)
 function play(from: number, to: number) {
@@ -69,6 +71,7 @@ function play(from: number, to: number) {
 // La slide declara `clicks: 1` en su frontmatter.
 const { $clicks } = useSlideContext()
 const folding = () => play(HOLD, END + 1.5)
+if (isPrint()) t.value = $clicks.value >= 1 ? 99 : HOLD
 onSlideEnter(() => { if ($clicks.value >= 1) { cancelAnimationFrame(raf); t.value = 99 } else play(0, HOLD) })
 watch($clicks, (c, prev) => {
   if (c >= 1 && prev < 1) folding()

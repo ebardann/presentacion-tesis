@@ -262,3 +262,12 @@
 .slidev-layout.fd-slide .fd-center { margin: auto 0 0; }
 .slidev-layout .fd-key { text-align: center; font-size: 1.45rem; font-weight: 300; margin: 1.6rem 0 auto; }
 .slidev-layout .note.fd-ref { text-align: center; margin: 0 0 auto; }
+
+/* ---------- export (PDF/PNG): Slidev pone <html class="print">.
+   Los glows y las animaciones a medio camino se rasterizan como cuadrados en el PDF:
+   sin sombras, y cada animación salta directo a su estado final. ---------- */
+html.print .slidev-layout *, html.print .slidev-layout *::before, html.print .slidev-layout *::after {
+  box-shadow: none !important; text-shadow: none !important;
+  animation-duration: 0s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important;
+  transition: none !important;
+}

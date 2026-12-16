@@ -138,9 +138,7 @@ class: theme-solar tone-sky
 <div class="box hot"><h3>Idea clave: contrast pairs</h3><p>Prompts lo más parecidos posible, <b>salvo</b> la propiedad que nos importa → el patch aísla solo esa diferencia.</p></div>
 </div>
 
-<ContrastPatching class="mt-3" />
-
-<p class="note refs mt-2">Ejemplo en un modelo de lenguaje · copiamos una parte del cálculo de una ejecución a la otra, y vemos si la respuesta cambia</p>
+<ContrastPatching class="mt-6" />
 
 ---
 class: theme-solar tone-sky ts-slide
