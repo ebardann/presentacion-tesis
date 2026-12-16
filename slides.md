@@ -15,7 +15,7 @@ fonts:
 drawings:
   persist: false
 transition: fade
-duration: 30min
+duration: 10min
 layout: default
 class: theme-solar tone-sun
 ---
@@ -263,58 +263,6 @@ class: theme-solar tone-teal dp-slide
 
 <!--
 Contacto: Cβ–Cβ, τ = 8 Å, medido en las coordenadas finales (difusión), no en el distograma.
--->
-
----
-class: theme-solar tone-leaf er-slide
----
-
-# Resultado esperado
-
-<script setup>
-import ExpectedResult from './components/ExpectedResult.vue'
-</script>
-
-<ExpectedResult class="er-center" />
-
-<!--
-Niveles de evidencia (assessment p.3). Cada afirmación dice a cuál llega.
-Decodificable: un probe lee el contacto desde Z_ij. No es causal.
-Causal: copiar la característica del run con MSA profundo al run con MSA superficial devuelve el contacto en las
-coordenadas finales (no sólo en el distograma), y la ablación lo quita; el rescate lo restaura.
-Mecanístico: path patching muestra por qué bloques / componentes (triangle updates vs attention) viaja la señal
-hasta la difusión.
-Selectivo: el resto de la estructura queda intacto (lDDT fuera de (i, j)). Reproducible: seeds, controles de igual
-norma y proteínas held-out.
-Criterio de éxito (p.16): la explicación predice cuándo funciona la intervención, cuándo falla y qué queda intacto.
--->
-
----
-class: theme-solar tone-leaf pr-slide
----
-
-# Primer resultado
-
-<p class="note pr-tag">resultado medido · primer paso de tres</p>
-
-<ProbingResult class="pr-center" />
-
-<!--
-Resultado del 11-12 dic 2026 (A100 por SSH, pipeline propio sobre el fork de alphafold3).
-Probe lineal (logistica) sobre z_ij, 128 dim -> contacto Cb-Cb < 8 A en 1UBQ, |i-j| >= 6, split 70/30.
-recycle 0: AUC ~0.70 en el bloque 0, sube a ~0.89 hacia el bloque 15, y hace meseta entre 0.84 y 0.90 hasta el 47.
-recycle 10: AUC ~0.997, plana en los 48 bloques.
-LECTURA: el contacto ya es decodificable en el primer tercio del tronco; lo que lleva la senal hasta el techo es el
-recycling, no mas profundidad. Eso dice DONDE intervenir: bloques tempranos, y el recycle importa tanto como la capa.
-Antes de esto, el no-change test: lo capturado en (r10, l47) es bit a bit igual a --save_embeddings de AF3, y con los
-hooks apagados el grafo es identico. Sin ese control nada de esto seria interpretable (p.9).
-Baselines del fold: pTM 0.83 / pLDDT 90.1 sin MSA; 0.85 / 91.3 con MSA.
-DECIR LAS LIMITACIONES EN VOZ ALTA: n = 1, y es la peor proteina posible (ubiquitina esta muy representada en el
-entrenamiento; no se excluye memorizacion). Sin barras de error (un solo split/seed). El split aleatorio de pares
-tiene fuga: train y test comparten residuos. Esto es NIVEL 1 (decodificable), todavia NO es causal.
-Siguiente: barras de error con >=10 splits/seeds, barrido de recycles a l47 fijo, y 10-20 proteinas por grupo
-(PDB post-2021, disenos de novo, MSA pobre; 50-200 aa).
-FIGURA: la curva entre anclas es esquematica; cambiarla por figures/contact_auc_r00_r10.png del servidor.
 -->
 
 ---

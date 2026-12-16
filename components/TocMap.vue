@@ -5,9 +5,9 @@ const sections = [
   { n: '01', t: 'Contexto', q: '¿de dónde partimos?', tone: 'sky', from: 4, to: 9, icon: 'fold' },
   { n: '02', t: 'Motivación', q: '¿por qué importa y qué falta?', tone: 'violet', from: 10, to: 13, icon: 'net' },
   { n: '03', t: 'Solución', q: '¿qué propongo?', tone: 'teal', from: 14, to: 14, icon: 'patch' },
-  { n: '04', t: 'Resultados', q: '¿qué espero y qué tengo?', tone: 'leaf', from: 15, to: 17, icon: 'layers' },
-  { n: '05', t: 'Discusión y limitaciones', q: '¿qué puede fallar?', tone: 'coral', from: 18, to: 18, icon: 'warn' },
-  { n: '06', t: 'Conclusión', q: '¿qué aporta?', tone: 'sun', from: 19, to: 19, icon: 'progress' },
+  { n: '04', t: 'Resultado', q: '¿qué espero encontrar?', tone: 'leaf', from: 15, to: 15, icon: 'layers' },
+  { n: '05', t: 'Discusión y limitaciones', q: '¿qué puede fallar?', tone: 'coral', from: 16, to: 16, icon: 'warn' },
+  { n: '06', t: 'Conclusión', q: '¿qué aporta?', tone: 'sun', from: 17, to: 17, icon: 'progress' },
 ]
 const grid = Array.from({ length: 16 }, (_, k) => ({ r: Math.floor(k / 4), c: k % 4 }))
 </script>

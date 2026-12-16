@@ -230,8 +230,6 @@
 .slidev-layout .sum-lead b { color: var(--accent); font-weight: 500; }
 
 /* resultado esperado */
-.slidev-layout.er-slide { display: flex; flex-direction: column; }
-.slidev-layout.er-slide .er-center { margin: auto 0; }
 
 /* discusión y limitaciones */
 .slidev-layout.dl-slide { display: flex; flex-direction: column; }
@@ -245,9 +243,6 @@
 .slidev-layout .cc-quote i { font-style: normal; color: var(--sun); }
 
 /* ejemplo de resultado */
-.slidev-layout.pr-slide { display: flex; flex-direction: column; }
-.slidev-layout.pr-slide .pr-center { margin: auto 0; }
-.slidev-layout .note.pr-tag { margin: -.4rem 0 0; color: var(--accent); opacity: .9; letter-spacing: .08em; text-transform: uppercase; font-size: .74rem; }
 .slidev-layout.dp-slide .dp-msa { font-size: 1.12rem; line-height: 1.5; opacity: .92; max-width: none; padding-right: calc(230px + 3.5rem); margin: -.1rem 0 0; }
 .slidev-layout.dp-slide .dp-msa b { color: var(--accent); font-weight: 500; }
 .slidev-layout.ex-slide { display: flex; flex-direction: column; }
