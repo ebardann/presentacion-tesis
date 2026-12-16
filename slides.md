@@ -34,7 +34,7 @@ Basado en el field assessment del 14 oct 2026 (assessment.pdf).
 -->
 
 ---
-class: theme-solar tone-leaf sum-slide
+class: theme-solar tone-sun sum-slide
 ---
 
 # Mecanismos causales de AlphaFold 3 vía activation patching
@@ -57,7 +57,7 @@ activación del run profundo al superficial y medimos si el contacto vuelve.
 -->
 
 ---
-class: theme-solar tone-teal toc-slide
+class: theme-solar tone-sun toc-slide
 ---
 
 # Índice
@@ -65,7 +65,7 @@ class: theme-solar tone-teal toc-slide
 <TocMap class="toc-center" />
 
 ---
-class: theme-solar tone-sun af-slide
+class: theme-solar tone-sky af-slide
 clicks: 1
 ---
 
@@ -87,7 +87,7 @@ Al entrar se ve la cadena recta; el clic (avanzar) dispara el plegado. Clic sobr
 -->
 
 ---
-class: theme-solar tone-leaf af2-slide
+class: theme-solar tone-sky af2-slide
 ---
 
 # AlphaFold 3
@@ -99,11 +99,10 @@ class: theme-solar tone-leaf af2-slide
 <p class="note af2-key">Nobel de Química 2024</p>
 
 ---
-class: theme-solar tone-sun mi-slide
-clicks: 1
+class: theme-solar tone-sky mi-slide
 ---
 
-# Interpretabilidad <span v-click="1" class="mi-mech">mecanística</span>
+# Interpretabilidad <span class="mi-mech">mecanística</span>
 
 <p class="lead lead-strong">Entrenamos a los modelos para que aprendan, pero <b>no decidimos qué aprenden</b>.</p>
 
@@ -112,7 +111,7 @@ clicks: 1
 <p class="note refs">Barez et al. · Understanding AI from the Inside · §4.1</p>
 
 ---
-class: theme-solar tone-leaf fd-slide
+class: theme-solar tone-sky fd-slide
 ---
 
 # ¿Qué es una característica?
@@ -130,23 +129,10 @@ Todavía no hay una definición consensuada, pero sí en que es la unidad fundam
 -->
 
 ---
-class: theme-solar tone-teal two-slide
----
-
-# Dos enfoques
-
-<Slashes :items="['desde la red',  'desde las características']" />
-
-<TwoApproaches class="two-center" />
-
-
----
-class: theme-solar tone-leaf
+class: theme-solar tone-sky
 ---
 
 # Activation patching
-
-<Slashes :items="['contrast pairs', 'patch', 'localizar']" />
 
 <div style="margin-top:-.4rem">
 <div class="box hot"><h3>Idea clave: contrast pairs</h3><p>Prompts lo más parecidos posible, <b>salvo</b> la propiedad que nos importa → el patch aísla solo esa diferencia.</p></div>
@@ -154,10 +140,10 @@ class: theme-solar tone-leaf
 
 <ContrastPatching class="mt-3" />
 
-<p class="note refs mt-2">Ejemplo en un LLM · h' = h_B + m ⊙ (h_A − h_B) · m = token del nombre, capa ℓ · variantes: ablación, rescate, steering</p>
+<p class="note refs mt-2">Ejemplo en un modelo de lenguaje · copiamos una parte del cálculo de una ejecución a la otra, y vemos si la respuesta cambia</p>
 
 ---
-class: theme-solar tone-violet ts-slide
+class: theme-solar tone-sky ts-slide
 ---
 
 # Tesis
@@ -177,7 +163,7 @@ reproducible: se sostiene entre seeds, controles pareados y proteínas held-out.
 -->
 
 ---
-class: theme-solar tone-teal mot-slide
+class: theme-solar tone-violet mot-slide
 transition: view-transition
 ---
 
@@ -197,7 +183,7 @@ SAEs en proteínas (PairSAE, InterPLM) descubren características pero casi no i
 -->
 
 ---
-class: theme-solar tone-sun gap-slide
+class: theme-solar tone-violet gap-slide
 transition: view-transition
 ---
 
@@ -217,7 +203,7 @@ construidas sobre una comprensión incompleta.
 -->
 
 ---
-class: theme-solar tone-leaf imp-slide
+class: theme-solar tone-violet imp-slide
 transition: view-transition
 ---
 
@@ -243,7 +229,7 @@ experimentalmente: un mecanismo del predictor no es la física del plegamiento.
 -->
 
 ---
-class: theme-solar tone-coral pw-slide
+class: theme-solar tone-violet pw-slide
 ---
 
 # Trabajo previo
@@ -252,7 +238,7 @@ class: theme-solar tone-coral pw-slide
 
 <PriorWork class="pw-center" />
 
-<p class="note pw-key">Nadie conecta una característica <b>localizada</b> con las <b>coordenadas 3D</b> finales.</p>
+<p class="note pw-key">Nadie ha conectado <b>una pieza concreta</b> del cálculo con la <b>estructura final</b>.</p>
 
 <!--
 InterPLM · Adams et al. · ESM-2: características interpretables en PLMs; sobre el lenguaje, no el plegador.
@@ -269,6 +255,8 @@ class: theme-solar tone-teal dp-slide
 
 # Diseño principal
 
+<p class="lead dp-msa">AlphaFold no ve solo nuestra proteína: ve <b>la misma proteína en cientos de especies</b>. Con muchas, acierta el contacto. Con pocas, lo pierde. Esa diferencia es nuestra palanca.</p>
+
 <ContactGlyph />
 
 <PatchingRuns class="dp-center" />
@@ -278,52 +266,7 @@ Contacto: Cβ–Cβ, τ = 8 Å, medido en las coordenadas finales (difusión), n
 -->
 
 ---
-class: theme-solar tone-teal iv-slide
----
-
-# La intervención
-
-<div class="iv">
-
-<div class="iv-step">
-
-$$f(x) = \underbrace{g}_{\mathclap{\textcolor{#3fd9c7}{\text{resto de AF3}}}}\;\;\big(\underbrace{h(x)}_{\textcolor{#3fd9c7}{Z_\ell}}\big)$$
-
-</div>
-
-<div v-click class="iv-step iv-patch">
-
-$$\textcolor{#ffc24b}{h'} = \underbrace{h_{\text{target}}}_{\mathclap{\textcolor{#3fd9c7}{\text{MSA superficial}}}} \;\;+\;\; \underbrace{m}_{\textcolor{#3fd9c7}{(i,\,j)}} \odot \;\big(\underbrace{h_{\text{source}}}_{\mathclap{\textcolor{#3fd9c7}{\text{MSA profundo}}}} - h_{\text{target}}\big)$$
-
-</div>
-
-<div v-click class="iv-cmp">
-<div class="c bad">
-
-$g(h) \;\rightarrow\; d_{ij} > \tau$
-
-</div>
-<div class="vs">vs</div>
-<div class="c good">
-
-$g(\textcolor{#ffc24b}{h'}) \;\rightarrow\; d_{ij} < \tau\ ?$
-
-</div>
-</div>
-
-</div>
-
-<!--
-f se escribe como composición: h es la activación en el punto que intervenimos (Z en el bloque ℓ, en un recycle),
-g es todo lo que viene después (el resto del Pairformer y la difusión, que genera las coordenadas).
-Click 1: reemplazamos h por h'. h' es la activación de la corrida "mala" (MSA superficial) a la que le copiamos,
-sólo donde m = 1, la de la corrida "buena" (MSA profundo). m selecciona pares (i, j), canales, bloque y recycle.
-Click 2: comparamos g(h) con g(h'): misma entrada, misma seed; lo único distinto es h'. Si el contacto vuelve y el
-resto de la estructura no cambia, esa parte de h es causal para el contacto.
--->
-
----
-class: theme-solar tone-sun er-slide
+class: theme-solar tone-leaf er-slide
 ---
 
 # Resultado esperado
@@ -347,7 +290,35 @@ Criterio de éxito (p.16): la explicación predice cuándo funciona la intervenc
 -->
 
 ---
-class: theme-solar tone-sun ex-slide
+class: theme-solar tone-leaf pr-slide
+---
+
+# Primer resultado
+
+<p class="note pr-tag">resultado medido · primer paso de tres</p>
+
+<ProbingResult class="pr-center" />
+
+<!--
+Resultado del 11-12 dic 2026 (A100 por SSH, pipeline propio sobre el fork de alphafold3).
+Probe lineal (logistica) sobre z_ij, 128 dim -> contacto Cb-Cb < 8 A en 1UBQ, |i-j| >= 6, split 70/30.
+recycle 0: AUC ~0.70 en el bloque 0, sube a ~0.89 hacia el bloque 15, y hace meseta entre 0.84 y 0.90 hasta el 47.
+recycle 10: AUC ~0.997, plana en los 48 bloques.
+LECTURA: el contacto ya es decodificable en el primer tercio del tronco; lo que lleva la senal hasta el techo es el
+recycling, no mas profundidad. Eso dice DONDE intervenir: bloques tempranos, y el recycle importa tanto como la capa.
+Antes de esto, el no-change test: lo capturado en (r10, l47) es bit a bit igual a --save_embeddings de AF3, y con los
+hooks apagados el grafo es identico. Sin ese control nada de esto seria interpretable (p.9).
+Baselines del fold: pTM 0.83 / pLDDT 90.1 sin MSA; 0.85 / 91.3 con MSA.
+DECIR LAS LIMITACIONES EN VOZ ALTA: n = 1, y es la peor proteina posible (ubiquitina esta muy representada en el
+entrenamiento; no se excluye memorizacion). Sin barras de error (un solo split/seed). El split aleatorio de pares
+tiene fuga: train y test comparten residuos. Esto es NIVEL 1 (decodificable), todavia NO es causal.
+Siguiente: barras de error con >=10 splits/seeds, barrido de recycles a l47 fijo, y 10-20 proteinas por grupo
+(PDB post-2021, disenos de novo, MSA pobre; 50-200 aa).
+FIGURA: la curva entre anclas es esquematica; cambiarla por figures/contact_auc_r00_r10.png del servidor.
+-->
+
+---
+class: theme-solar tone-leaf ex-slide
 ---
 
 # Ejemplo de resultado
@@ -356,15 +327,14 @@ class: theme-solar tone-sun ex-slide
 import ExampleResult from './components/ExampleResult.vue'
 </script>
 
-<p class="note ex-tag">ejemplo hipotético · valores ilustrativos</p>
-
-<div class="ex-unit"><b>Å</b> · ångström<br/>1 Å = 0.1 nm = 10⁻¹⁰ m</div>
+<p class="note ex-tag">ejemplo inventado · así se vería el siguiente paso</p>
 
 <ExampleResult class="ex-center" />
 
 <!--
-Así se vería un resultado positivo para un contacto (i, j) de una proteína. Los números son ilustrativos: todavía no
-hay datos (falta acceso a la GPU).
+DECIR la unidad en voz alta la primera vez: 1 Å = 0.1 nm.
+Así se vería un resultado positivo para un contacto (i, j) de una proteína. Los números son ILUSTRATIVOS: el
+pipeline ya corre y el probing dio nivel 1, pero el patch todavía no se ha hecho. Decirlo en voz alta.
 Con MSA profundo el contacto está (6.2 Å < τ); con MSA superficial se pierde (14.1 Å).
 Copiar Z_ij en el bloque ℓ desde la corrida profunda a la superficial lo devuelve (7.1 Å): recupera ~89 % de la
 distancia, (14.1 − 7.1) / (14.1 − 6.2).
@@ -398,7 +368,7 @@ Licencia (p.9): revisar términos para activaciones guardadas o SAEs derivados.
 -->
 
 ---
-class: theme-solar tone-teal cc-slide
+class: theme-solar tone-sun cc-slide
 ---
 
 # Conclusión
@@ -408,12 +378,12 @@ Conectar <b>una característica interna</b> de AlphaFold 3 con un <b>cambio sele
 pasar de <i>qué</i> predice a <i>cómo</i> lo decide.
 </p>
 
-<p class="note cc-caveat">Alcance: "AF3 usa la característica x para acercar i y j" ≠ "así se pliega la proteína". El mecanismo describe al predictor, no la biología.</p>
+<p class="note cc-caveat">Con cuidado: explicar cómo decide el modelo no es explicar cómo se pliega la proteína de verdad. Describimos el programa, no la naturaleza.</p>
 
 
 ---
 layout: center
-class: theme-solar tone-teal text-center
+class: theme-solar tone-sun text-center
 ---
 
 <GlitchBg image="closing-bg-solar.png" still :opacity="0.35" :dim="0.75" />

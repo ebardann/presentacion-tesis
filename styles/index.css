@@ -9,6 +9,7 @@
   --teal: #3fd9c7;    /* teal cyber */
   --coral: #ff6f59;   /* coral · error / pérdida */
   --violet: #b98cff;  /* violeta */
+  --sky: #6cb8ff;     /* azul cielo */
   --dim: #23382c;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
   --font-body: "Inter", system-ui, sans-serif;
@@ -86,6 +87,7 @@
 .slidev-layout.tone-teal  { --accent: var(--teal);  --accent-soft: rgba(63,217,199,.2);  --accent-2: var(--leaf); }
 .slidev-layout.tone-coral { --accent: var(--coral); --accent-soft: rgba(255,111,89,.2);  --accent-2: var(--sun); }
 .slidev-layout.tone-violet { --accent: var(--violet); --accent-soft: rgba(185,140,255,.2); --accent-2: var(--violet); }
+.slidev-layout.tone-sky   { --accent: var(--sky);   --accent-soft: rgba(108,184,255,.2); --accent-2: var(--sun); }
 
 /* mermaid sobre fondo oscuro */
 .slidev-layout .mermaid { display: flex; justify-content: center; }
@@ -174,8 +176,6 @@
 
 
 /* dos enfoques: paneles centrados en el alto disponible */
-.slidev-layout.two-slide { display: flex; flex-direction: column; }
-.slidev-layout.two-slide .two-center { margin: auto 0; }
 
 /* trabajo previo: matriz centrada */
 .slidev-layout.pw-slide { display: flex; flex-direction: column; }
@@ -221,19 +221,6 @@
 .slidev-layout.ts-slide .ts-strip { margin: auto 0; }
 
 /* la intervención: f = g∘h → h' → g(h) vs g(h') */
-.slidev-layout.iv-slide { display: flex; flex-direction: column; }
-.slidev-layout.iv-slide .iv { margin: auto 0; display: flex; flex-direction: column; gap: 1.4rem; }
-.slidev-layout .iv-step .katex-display { margin: 0; }
-.slidev-layout .iv-step .katex { font-size: 1.6rem; }
-.slidev-layout .iv-step.iv-patch .katex { font-size: 1.45rem; }
-.slidev-layout .iv-patch { padding-top: 1.2rem; border-top: 1px dashed var(--accent-soft); }
-.slidev-layout .iv-cmp { display: grid; grid-template-columns: 1fr auto 1fr; gap: 1rem; align-items: stretch; padding-top: 1.2rem; border-top: 1px dashed var(--accent-soft); }
-.slidev-layout .iv-cmp .c { border: 1px solid; border-radius: 6px; padding: .7rem 1rem; display: flex; flex-direction: column; align-items: center; gap: .3rem; }
-.slidev-layout .iv-cmp .c p { margin: 0; }
-.slidev-layout .iv-cmp .c .katex { font-size: 1.35rem; }
-.slidev-layout .iv-cmp .bad { border-color: rgba(255, 111, 89, .6); background: rgba(255, 111, 89, .07); }
-.slidev-layout .iv-cmp .good { border-color: rgba(255, 194, 75, .7); background: rgba(255, 194, 75, .08); }
-.slidev-layout .iv-cmp .vs { align-self: center; font-family: var(--font-mono); font-size: .9rem; opacity: .5; }
 
 /* resumen de la tesis (slide 2) */
 .slidev-layout .sum-sub { font-family: var(--font-mono); font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 2.4rem 0 .8rem; }
@@ -258,6 +245,11 @@
 .slidev-layout .cc-quote i { font-style: normal; color: var(--sun); }
 
 /* ejemplo de resultado */
+.slidev-layout.pr-slide { display: flex; flex-direction: column; }
+.slidev-layout.pr-slide .pr-center { margin: auto 0; }
+.slidev-layout .note.pr-tag { margin: -.4rem 0 0; color: var(--accent); opacity: .9; letter-spacing: .08em; text-transform: uppercase; font-size: .74rem; }
+.slidev-layout.dp-slide .dp-msa { font-size: 1.12rem; line-height: 1.5; opacity: .92; max-width: none; padding-right: calc(230px + 3.5rem); margin: -.1rem 0 0; }
+.slidev-layout.dp-slide .dp-msa b { color: var(--accent); font-weight: 500; }
 .slidev-layout.ex-slide { display: flex; flex-direction: column; }
 .slidev-layout .note.ex-tag { margin: -.4rem 0 0; color: var(--coral); opacity: .9; letter-spacing: .08em; text-transform: uppercase; font-size: .72rem; }
 .slidev-layout.ex-slide .ex-center { margin: auto 0; }

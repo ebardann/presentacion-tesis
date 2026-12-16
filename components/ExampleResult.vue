@@ -3,25 +3,24 @@
 // Distancia Cβ–Cβ entre i y j en las coordenadas finales, por condición, contra el umbral τ = 8 Å.
 const TAU = 8, MAX = 16
 const rows = [
-  { t: 'MSA profundo', d: 6.2, k: 'good' },
-  { t: 'MSA superficial', d: 14.1, k: 'bad' },
-  { t: 'patch · Z_ij, bloque ℓ', d: 7.1, k: 'patch' },
-  { t: 'control · dirección aleatoria', d: 13.8, k: 'ctrl' },
-  { t: 'ablación en MSA profundo', d: 12.6, k: 'ctrl' },
+  { t: 'mucha evidencia', d: 6.2, k: 'good' },
+  { t: 'poca evidencia', d: 14.1, k: 'bad' },
+  { t: 'copiamos la pieza', d: 7.1, k: 'patch' },
+  { t: 'cambio al azar, igual tamaño', d: 13.8, k: 'ctrl' },
+  { t: 'quitamos la pieza', d: 12.6, k: 'ctrl' },
 ]
 const X0 = 250, W = 560, RH = 46, Y0 = 34
 const x = (d: number) => X0 + (d / MAX) * W
 const ticks = [0, 4, 8, 12, 16]
 const stats = [
-  { v: '89 %', t: 'de la distancia recuperada' },
-  { v: '0.98', t: 'lDDT fuera de (i, j)' },
-  { v: '5 / 5', t: 'seeds con el mismo efecto' },
+  { v: '89 %', t: 'del contacto recuperado' },
+  { v: 'intacto', t: 'el resto de la estructura' },
 ]
 </script>
 
 <template>
   <div class="ex">
-    <svg viewBox="0 0 900 290" class="fig" role="img" aria-label="ejemplo hipotético: distancia entre i y j por condición; sólo el patch de Z_ij en el bloque ℓ recupera el contacto">
+    <svg viewBox="0 0 900 290" class="fig" role="img" aria-label="ejemplo hipotético: distancia entre las dos piezas en cada condición; sólo copiar la pieza interna recupera el contacto">
       <!-- eje y grilla -->
       <g v-for="t in ticks" :key="t">
         <line :x1="x(t)" :y1="Y0 - 10" :x2="x(t)" :y2="Y0 + rows.length * RH - 6" class="grid" />
@@ -30,7 +29,7 @@ const stats = [
       <!-- zona de contacto y umbral -->
       <rect :x="X0" :y="Y0 - 10" :width="x(TAU) - X0" :height="rows.length * RH + 4" class="zone" />
       <line :x1="x(TAU)" :y1="Y0 - 16" :x2="x(TAU)" :y2="Y0 + rows.length * RH - 6" class="tau" />
-      <text :x="x(TAU)" :y="Y0 - 20" class="tau-l" text-anchor="middle">τ = 8 Å · contacto</text>
+      <text :x="x(TAU)" :y="Y0 - 20" class="tau-l" text-anchor="middle">en contacto</text>
 
       <!-- barras -->
       <g v-for="(r, i) in rows" :key="r.t">
@@ -40,7 +39,7 @@ const stats = [
         <text v-if="r.d < TAU" :x="x(r.d) - 10" :y="Y0 + i * RH + 18" class="val in" text-anchor="end">{{ r.d.toFixed(1) }} Å ✓</text>
         <text v-else :x="x(r.d) + 8" :y="Y0 + i * RH + 18" class="val">{{ r.d.toFixed(1) }} Å <tspan class="no">✗</tspan></text>
       </g>
-      <text :x="X0 + W / 2" :y="Y0 + rows.length * RH + 32" class="axis" text-anchor="middle">d(i, j) · Cβ–Cβ en las coordenadas finales</text>
+      <text :x="X0 + W / 2" :y="Y0 + rows.length * RH + 32" class="axis" text-anchor="middle">distancia entre las dos piezas, en la estructura final</text>
     </svg>
 
     <div class="stats">
@@ -69,8 +68,8 @@ const stats = [
 .b-patch { fill: var(--sun); filter: drop-shadow(0 0 8px rgba(255, 194, 75, .45)); }
 .b-ctrl { fill: rgba(241, 236, 216, .3); }
 
-.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
 .st { display: flex; flex-direction: column; align-items: center; gap: .15rem; padding-top: .6rem; border-top: 1px dashed var(--accent-soft); }
-.st .v { font-size: 1.6rem; font-weight: 400; color: var(--accent); }
-.st .t { font-family: var(--font-mono); font-size: .72rem; opacity: .7; }
+.st .v { font-size: 1.5rem; font-weight: 400; color: var(--accent); }
+.st .t { font-family: var(--font-mono); font-size: .8rem; opacity: .7; }
 </style>

@@ -1,12 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import { useSlideContext } from '@slidev/client'
-// Behavioural vs. mechanistic interpretability (Barez et al., §4.1), en una sola figura.
-// Inicio: caja negra, sólo pares (x, f(x)) → conductual.
-// Click 1: la misma caja se "prende" y deja ver el cómputo interno → mecanística.
-// La slide declara `clicks: 1` en su frontmatter.
-const { $clicks } = useSlideContext()
-const open = computed(() => $clicks.value >= 1)
+// Interpretabilidad mecanística (Barez et al., §4.1): la caja abierta, con el cómputo interno a la vista.
 
 const rows = [80, 130, 180]
 // red interna
@@ -20,8 +13,8 @@ const mechPath = 'M50,130 L150,114 L190,146 L230,114 L270,114 L334,130'
 </script>
 
 <template>
-  <div class="bm" :class="{ open }">
-    <svg viewBox="0 24 420 188" class="fig" role="img" :aria-label="open ? 'interpretabilidad mecanística: la caja abierta con el camino interno' : 'interpretabilidad conductual: caja negra con pares entrada-salida'">
+  <div class="bm">
+    <svg viewBox="0 24 420 188" class="fig" role="img" aria-label="interpretabilidad mecanística: la caja abierta, con el camino interno que lleva de las entradas a las salidas">
       <defs>
         <marker id="bm-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink)" opacity=".45" /></marker>
       </defs>
@@ -45,22 +38,12 @@ const mechPath = 'M50,130 L150,114 L190,146 L230,114 L270,114 L334,130'
         </g>
         <circle cx="190" cy="146" r="17" class="lens" />
         <line x1="202" y1="158" x2="214" y2="170" class="lens-h" />
-        <circle v-if="open" r="4" class="pulse hot"><animateMotion dur="2.8s" repeatCount="indefinite" :path="mechPath" /></circle>
+        <circle r="4" class="pulse hot"><animateMotion dur="2.8s" repeatCount="indefinite" :path="mechPath" /></circle>
       </g>
 
-      <!-- vista conductual: caja negra encima; se desvanece al hacer click -->
-      <g class="beh">
-        <rect x="130" y="56" width="160" height="148" rx="8" class="black" />
-        <text x="210" y="148" class="q" text-anchor="middle">?</text>
-      </g>
-      <template v-if="!open">
-        <circle r="4" class="pulse"><animateMotion dur="2.8s" repeatCount="indefinite" path="M50,80 L128,130" /><animate attributeName="opacity" values="1;1;0" keyTimes="0;.85;1" dur="2.8s" repeatCount="indefinite" /></circle>
-        <circle r="4" class="pulse out"><animateMotion dur="2.8s" begin="1.4s" repeatCount="indefinite" path="M298,130 L370,180" /><animate attributeName="opacity" values="0;1;1" keyTimes="0;.15;1" dur="2.8s" begin="1.4s" repeatCount="indefinite" /></circle>
-      </template>
     </svg>
 
     <div class="caps">
-      <b class="c-beh">conductual</b>
       <b class="c-mech hot">mecanística</b>
     </div>
   </div>
@@ -75,8 +58,6 @@ const mechPath = 'M50,130 L150,114 L190,146 L230,114 L270,114 L334,130'
 .ct.out { fill: var(--accent-2); }
 .ar { stroke: var(--ink); stroke-width: 1; opacity: .4; }
 
-.black { fill: #020504; stroke: var(--ink); stroke-width: 1; stroke-opacity: .35; }
-.q { fill: var(--ink); font-family: var(--font-mono); font-size: 52px; opacity: .25; }
 
 .glass { fill: rgba(255, 194, 75, .06); stroke: var(--accent); stroke-width: 1.4; stroke-dasharray: 5 4; filter: drop-shadow(0 0 12px var(--accent-soft)); }
 .e { stroke: var(--ink); stroke-width: .6; opacity: .14; }
@@ -91,15 +72,8 @@ const mechPath = 'M50,130 L150,114 L190,146 L230,114 L270,114 L334,130'
 .pulse.hot { fill: var(--accent); filter: drop-shadow(0 0 6px var(--accent)); }
 
 /* transición conductual → mecanística */
-.beh, .mech, .caps b { transition: opacity .7s ease; }
-.mech { opacity: 0; }
-.open .beh { opacity: 0; }
-.open .mech { opacity: 1; }
 
 .caps { display: grid; margin-top: .9rem; font-family: var(--font-mono); text-align: center; }
 .caps b { grid-area: 1 / 1; font-size: 1.1rem; font-weight: 500; letter-spacing: .05em; color: var(--ink); opacity: .85; }
 .caps b.hot { color: var(--accent); }
-.caps .c-mech { opacity: 0; }
-.open .caps .c-beh { opacity: 0; }
-.open .caps .c-mech { opacity: 1; }
 </style>

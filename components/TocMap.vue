@@ -1,14 +1,13 @@
 <script setup lang="ts">
-// Tabla de contenidos: siete secciones como un recorrido, cada una con su tono y su pregunta.
+// Tabla de contenidos: seis secciones como un recorrido, cada una con su tono y su pregunta.
 // `from` = primera slide de la sección (routerMode: hash → #/n).
 const sections = [
-  { n: '01', t: 'Contexto', q: '¿de dónde partimos?', tone: 'leaf', from: 4, to: 10, icon: 'fold' },
-  { n: '02', t: 'Motivación', q: '¿por qué importa?', tone: 'coral', from: 11, to: 13, icon: 'net' },
-  { n: '03', t: 'Problema', q: '¿qué falta?', tone: 'sun', from: 14, to: 14, icon: 'papers' },
-  { n: '04', t: 'Solución', q: '¿qué propongo?', tone: 'teal', from: 15, to: 16, icon: 'patch' },
-  { n: '05', t: 'Resultado esperado', q: '¿qué espero encontrar?', tone: 'leaf', from: 17, to: 18, icon: 'layers' },
-  { n: '06', t: 'Discusión y limitaciones', q: '¿qué puede fallar?', tone: 'coral', from: 19, to: 19, icon: 'warn' },
-  { n: '07', t: 'Conclusión', q: '¿qué aporta?', tone: 'sun', from: 20, to: 20, icon: 'progress' },
+  { n: '01', t: 'Contexto', q: '¿de dónde partimos?', tone: 'sky', from: 4, to: 9, icon: 'fold' },
+  { n: '02', t: 'Motivación', q: '¿por qué importa y qué falta?', tone: 'violet', from: 10, to: 13, icon: 'net' },
+  { n: '03', t: 'Solución', q: '¿qué propongo?', tone: 'teal', from: 14, to: 14, icon: 'patch' },
+  { n: '04', t: 'Resultados', q: '¿qué espero y qué tengo?', tone: 'leaf', from: 15, to: 17, icon: 'layers' },
+  { n: '05', t: 'Discusión y limitaciones', q: '¿qué puede fallar?', tone: 'coral', from: 18, to: 18, icon: 'warn' },
+  { n: '06', t: 'Conclusión', q: '¿qué aporta?', tone: 'sun', from: 19, to: 19, icon: 'progress' },
 ]
 const grid = Array.from({ length: 16 }, (_, k) => ({ r: Math.floor(k / 4), c: k % 4 }))
 </script>
@@ -71,7 +70,7 @@ const grid = Array.from({ length: 16 }, (_, k) => ({ r: Math.floor(k / 4), c: k 
 </template>
 
 <style scoped>
-.toc-map { position: relative; display: grid; grid-template-columns: repeat(7, 1fr); gap: .65rem; }
+.toc-map { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); gap: .65rem; }
 .track { position: absolute; left: .5rem; right: .5rem; top: .62rem; border-top: 1px dashed rgba(241, 236, 216, .25); }
 
 .sec { --c: var(--sun); --cs: rgba(255, 194, 75, .2); display: flex; flex-direction: column; gap: .7rem;
@@ -80,6 +79,8 @@ const grid = Array.from({ length: 16 }, (_, k) => ({ r: Math.floor(k / 4), c: k 
 .t-leaf  { --c: var(--leaf);  --cs: rgba(143, 227, 106, .22); }
 .t-coral { --c: var(--coral); --cs: rgba(255, 111, 89, .22); }
 .t-teal  { --c: var(--teal);  --cs: rgba(63, 217, 199, .22); }
+.t-violet { --c: var(--violet); --cs: rgba(185, 140, 255, .22); }
+.t-sky   { --c: var(--sky);   --cs: rgba(108, 184, 255, .22); }
 
 .top { display: flex; align-items: center; justify-content: space-between; position: relative; }
 .dot { width: 1.25rem; height: 1.25rem; border-radius: 999px; background: var(--bg); border: 1.5px solid var(--c); box-shadow: 0 0 12px var(--cs); position: relative; }
